@@ -2,6 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  main,
+  section,
+  form {
+    min-width: 0;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100%;
+  }
+}
+
 @layer components {
   .btn-primary {
     @apply inline-flex items-center justify-center rounded-full bg-olympia-bleu px-6 py-3 text-sm font-semibold text-white transition duration-200 hover:bg-olympia-fonce focus:outline-none focus-visible:ring-4 focus-visible:ring-olympia-dore;

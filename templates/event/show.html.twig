@@ -9,7 +9,7 @@
         <div class="mt-8 grid items-end gap-10 lg:grid-cols-12">
             <div class="lg:col-span-8" data-reveal>
                 <div class="flex flex-wrap items-center gap-2">{% if event.tag %}<span class="rounded-full bg-olympia-dore px-3 py-1 text-xs font-bold text-olympia-fonce">{{ event.tag }}</span>{% endif %}<span class="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold backdrop-blur">{{ event.categoryLabel }}</span></div>
-                <h1 class="mt-5 text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">{{ event.title }}</h1>
+                <h1 class="mt-5 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl md:text-7xl">{{ event.title }}</h1>
                 <p class="mt-5 text-lg text-olympia-sable/90">{{ event.startsAt|date('d/m/Y') }} · {{ event.startsAt|date('H:i') }} · {{ event.place }}</p>
             </div>
             <div class="lg:col-span-4" data-reveal>
@@ -36,7 +36,7 @@
     </div>
 
     <aside class="lg:sticky lg:top-40 lg:col-span-5 lg:self-start" aria-labelledby="billets">
-        <form action="{{ path('checkout', {slug: event.slug}) }}" method="get" class="glow rounded-[2rem] bg-white p-7 md:p-8" data-tickets data-reveal>
+        <form action="{{ path('checkout', {slug: event.slug}) }}" method="get" class="glow rounded-[2rem] bg-white p-5 sm:p-7 md:p-8" data-tickets data-reveal>
             <h2 id="billets" class="text-2xl font-bold text-olympia-bleu">Choisir vos billets</h2>
             <div class="mt-6 space-y-4">
                 {% for type in event.ticketTypes %}

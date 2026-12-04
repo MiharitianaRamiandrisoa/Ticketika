@@ -4,38 +4,38 @@
 
 {% block content %}
 <section class="hero-mesh relative isolate overflow-hidden text-white">
-    <div class="mx-auto grid min-h-[86vh] max-w-7xl items-center gap-14 px-5 py-20 lg:grid-cols-12 lg:px-8">
-        <div class="lg:col-span-7" data-reveal>
+    <div class="mx-auto grid min-h-[auto] max-w-7xl items-center gap-10 px-4 py-12 sm:min-h-[86vh] sm:gap-14 sm:px-5 sm:py-20 lg:grid-cols-12 lg:px-8">
+        <div class="min-w-0 lg:col-span-7" data-reveal>
             <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] backdrop-blur">
                 <span class="h-2 w-2 animate-pulse rounded-full bg-olympia-dore"></span> Centre Olympia · Tanjombato
             </span>
-            <h1 class="mt-7 text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl">
+            <h1 class="mt-7 text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl md:text-7xl">
                 Vivez chaque soir<br>
                 <span class="text-gradient-gold">au cœur d'Olympia.</span>
             </h1>
             <p class="mt-7 max-w-xl text-lg leading-relaxed text-olympia-sable/90">
                 Concerts, spectacles et animations. Choisissez votre événement et recevez votre billet dans votre espace personnel.
             </p>
-            <form action="{{ path('events') }}" method="get" class="glow mt-10 flex max-w-xl items-center gap-2 rounded-full bg-white p-2">
+            <form action="{{ path('events') }}" method="get" class="glow mt-8 flex w-full max-w-xl flex-col items-stretch gap-2 rounded-2xl bg-white p-2 sm:mt-10 sm:flex-row sm:items-center sm:rounded-full">
                 <label class="sr-only" for="hero-q">Rechercher un événement</label>
                 <input id="hero-q" name="q" type="search" placeholder="Artiste, spectacle, lieu…" class="min-w-0 flex-1 bg-transparent px-4 py-2 text-olympia-fonce placeholder:text-olympia-secondaire focus:outline-none">
-                <button type="submit" class="btn-accent !py-3">Rechercher</button>
+                <button type="submit" class="btn-accent w-full shrink-0 !py-3 sm:w-auto">Rechercher</button>
             </form>
         </div>
 
-        <div class="lg:col-span-5" data-carousel data-reveal>
-            <div class="relative h-[540px]">
+        <div class="min-w-0 lg:col-span-5" data-carousel data-reveal>
+            <div class="relative h-[420px] sm:h-[480px] lg:h-[540px]">
                 {% for event in events|slice(0, 3) %}
                 <div class="absolute inset-0 transition duration-700 ease-out {{ loop.first ? 'opacity-100 scale-100' : 'pointer-events-none scale-95 opacity-0' }}" data-slide>
                     <a href="{{ path('event_show', {slug: event.slug}) }}" class="glow absolute inset-0 overflow-hidden rounded-[2rem]">
                         <div class="absolute inset-0 {{ event.gradientClass }}"></div>
                         <div class="absolute inset-0 bg-gradient-to-t from-olympia-fonce via-olympia-fonce/50 to-transparent"></div>
-                        <div class="absolute inset-x-0 bottom-0 p-8">
+                        <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                             <div class="flex items-center gap-2">
                                 {% if event.tag %}<span class="rounded-full bg-olympia-dore px-3 py-1 text-xs font-bold text-olympia-fonce">{{ event.tag }}</span>{% endif %}
                                 <span class="text-xs font-semibold uppercase tracking-wider text-olympia-sable">{{ event.categoryLabel }}</span>
                             </div>
-                            <h2 class="mt-4 text-4xl font-bold leading-tight">{{ event.title }}</h2>
+                            <h2 class="mt-4 text-3xl font-bold leading-tight sm:text-4xl">{{ event.title }}</h2>
                             <p class="mt-2 text-olympia-sable">{{ event.startsAt|date('d/m/Y') }} · {{ event.startsAt|date('H:i') }} · {{ event.place }}</p>
                             <p class="mt-3 text-sm font-semibold text-olympia-dore" data-countdown="{{ event.startsAt|date('c') }}"></p>
                             <div class="mt-6 flex items-center justify-between">
@@ -164,9 +164,9 @@
 </section>
 
 <section class="mx-auto mb-10 mt-28 max-w-7xl px-5 lg:px-8">
-    <div class="flex flex-col items-start justify-between gap-8 rounded-[2rem] bg-white p-10 ring-1 ring-olympia-sable-fonce/40 md:flex-row md:items-center md:p-14" data-reveal>
+        <div class="flex flex-col items-start justify-between gap-8 rounded-[2rem] bg-white p-6 ring-1 ring-olympia-sable-fonce/40 sm:p-8 md:flex-row md:items-center md:p-14" data-reveal>
         <div><h2 class="text-3xl font-bold text-olympia-bleu">Ne manquez aucune soirée.</h2><p class="mt-2 text-olympia-secondaire">Les nouveautés et les offres du centre, une fois par semaine.</p></div>
-        <form class="flex w-full max-w-md gap-2 rounded-full bg-olympia-sable p-2" action="#" method="post"><label class="sr-only" for="newsletter">Adresse e-mail</label><input id="newsletter" type="email" required placeholder="Votre adresse e-mail" class="min-w-0 flex-1 bg-transparent px-4 text-olympia-fonce placeholder:text-olympia-secondaire focus:outline-none"><button type="submit" class="btn-primary">S'inscrire</button></form>
+        <form class="flex w-full max-w-md flex-col gap-2 rounded-2xl bg-olympia-sable p-2 sm:flex-row sm:rounded-full" action="#" method="post"><label class="sr-only" for="newsletter">Adresse e-mail</label><input id="newsletter" type="email" required placeholder="Votre adresse e-mail" class="min-w-0 flex-1 bg-transparent px-4 text-olympia-fonce placeholder:text-olympia-secondaire focus:outline-none"><button type="submit" class="btn-primary w-full shrink-0 sm:w-auto">S'inscrire</button></form>
     </div>
 </section>
 {% endblock %}

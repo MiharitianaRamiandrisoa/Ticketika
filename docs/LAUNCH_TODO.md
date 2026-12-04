@@ -5,7 +5,7 @@ Objectif : lancer une première version de production utilisable et sûre le plu
 Dernière mise à jour : 27 novembre 2026
 
 ## Périmètre du MVP de lancement
-
+    
 À conserver pour le lancement :
 
 - catalogue et fiches événements ;
