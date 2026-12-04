@@ -142,7 +142,6 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           port: ${{ secrets.SSH_PORT || '22' }}
           envs: SERVER_DIR
-          script_stop: true
           script: |
             set -Eeuo pipefail
 
